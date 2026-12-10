@@ -74,6 +74,14 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,do
 fbq("init", "2439585536395879");
 fbq("track", "PageView");`}
         </Script>
+        {/* Google Analytics 4 (propriedade escolacomonegocio.com.br, fluxo "Site ECN"). */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-CXPQ61SYDS" strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-CXPQ61SYDS");`}
+        </Script>
         <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img height="1" width="1" style={{ display: "none" }} alt="" src="https://www.facebook.com/tr?id=2439585536395879&ev=PageView&noscript=1" />

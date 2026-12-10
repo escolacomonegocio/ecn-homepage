@@ -5,12 +5,13 @@ import type { NextConfig } from "next";
 const csp = [
   "default-src 'self'",
   // Pixel da Meta e UTMify (mesmo rastreamento do site atual); o UTMify puxa sha256 do jsdelivr,
-  // geolocalização por IP e, quando configurado, o pixel do TikTok.
-  "script-src 'self' 'unsafe-inline' https://vercel.live https://connect.facebook.net https://cdn.utmify.com.br https://cdn.jsdelivr.net https://analytics.tiktok.com",
+  // geolocalização por IP e, quando configurado, o pixel do TikTok. Google Analytics 4 e o beacon
+  // de estatísticas que o Cloudflare injeta na página também.
+  "script-src 'self' 'unsafe-inline' https://vercel.live https://connect.facebook.net https://cdn.utmify.com.br https://cdn.jsdelivr.net https://analytics.tiktok.com https://www.googletagmanager.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://vercel.live https://vercel.com https://www.facebook.com",
+  "img-src 'self' data: blob: https://vercel.live https://vercel.com https://www.facebook.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com",
   "font-src 'self' https://vercel.live",
-  "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://www.facebook.com https://connect.facebook.net https://tracking.utmify.com.br https://api.ipify.org https://api6.ipify.org https://ipapi.co https://analytics.tiktok.com",
+  "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://www.facebook.com https://connect.facebook.net https://tracking.utmify.com.br https://api.ipify.org https://api6.ipify.org https://ipapi.co https://analytics.tiktok.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://cloudflareinsights.com",
   "frame-src https://vercel.live",
   "frame-ancestors 'self'",
   "form-action 'self'",

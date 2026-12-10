@@ -156,6 +156,8 @@ export function ContactModal() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...values, interesse, utm }),
     }).catch(() => {});
+    // Conversão no Google Analytics (marcada como evento-chave na propriedade).
+    (window as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { interesse });
     const url = whatsappLink(msg);
     window.open(url, "_blank", "noopener,noreferrer");
     setSentUrl(url);

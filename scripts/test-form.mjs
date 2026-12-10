@@ -12,12 +12,19 @@ await page.evaluateOnNewDocument(() => {
   window.open = (u) => (window.__opened.push(u), null);
 });
 // O POST do lead é interceptado e respondido aqui: o teste nunca grava no CRM.
+// Hits do Google Analytics também são abortados (o teste não suja os relatórios); só o nome do evento é guardado.
 const leads = [];
+const gaEvents = [];
 await page.setRequestInterception(true);
 page.on("request", (r) => {
   if (r.url().endsWith("/api/lead")) {
     leads.push(JSON.parse(r.postData()));
     return r.respond({ status: 200, contentType: "application/json", body: "{\"ok\":true}" });
+  }
+  if (/google(-analytics)?\.com\/g\/collect/.test(r.url())) {
+    const u = new URL(r.url());
+    gaEvents.push(u.searchParams.get("en"), ...(r.postData() ?? "").split("\n").map((l) => new URLSearchParams(l).get("en")));
+    return r.abort();
   }
   r.continue();
 });
@@ -95,6 +102,9 @@ assert.equal(leads[0].interesse, "diamante");
 assert.equal(leads[0].email, "ana@colegiohorizonte.com.br");
 assert.equal(leads[0].escola, "Colégio Horizonte");
 assert.equal(leads[0].utm.utm_source, "teste");
+// O gtag agrupa eventos e despacha alguns segundos depois.
+await new Promise((r) => setTimeout(r, 8000));
+assert.ok(gaEvents.includes("generate_lead"), "GA não recebeu generate_lead");
 
 // 8. Opção escolhida no cartão da seção Contato abre na 2ª etapa.
 await click(".mclose");
